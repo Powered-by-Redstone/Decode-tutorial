@@ -19,7 +19,7 @@ object Intake : Subsystem {
     val spitOut = SetPower(motor, -1.0)
         .thenWait(0.5.seconds)
         .then(off)
-        .named("spitOut")
+        .named("intake_spitOut")
         .requires(this)
 
 
