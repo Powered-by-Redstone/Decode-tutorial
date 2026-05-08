@@ -53,6 +53,13 @@ object Launcher : Subsystem {
 
 
     override fun periodic() {
+        val currentTime = ActiveOpMode.runtime
+        val currentPos = motor.currentPosition
+        encoderVel = (currentPos - lastPos) / (currentTime - lastTime)
+        lastTime = currentTime
+        lastPos = currentPos
+
+
         if(run) {
             if(manual){
                 flywheelController.goal = KineticState(velocity = manualGoal)
