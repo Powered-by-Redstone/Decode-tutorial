@@ -53,7 +53,7 @@ object Launcher : Subsystem {
 
 
     override fun periodic() {
-        val currentTime = ActiveOpMode.runtime
+        val currentTime = dev.nextftc.ftc.ActiveOpMode.runtime
         val currentPos = motor.currentPosition
         encoderVel = (currentPos - lastPos) / (currentTime - lastTime)
         lastTime = currentTime
