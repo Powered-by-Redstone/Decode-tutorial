@@ -8,6 +8,9 @@ import dev.nextftc.core.subsystems.Subsystem
 import dev.nextftc.hardware.impl.MotorEx
 import dev.nextftc.hardware.impl.ServoEx
 import dev.nextftc.hardware.powerable.SetPower
+import dev.nextftc.core.units.mm
+import dev.nextftc.core.units.cm
+import dev.nextftc.core.units.Distance
 
 operator fun KineticState.div(b:Double): KineticState {
     return KineticState(
