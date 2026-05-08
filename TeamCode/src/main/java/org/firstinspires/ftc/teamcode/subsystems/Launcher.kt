@@ -38,7 +38,12 @@ object Launcher : Subsystem {
     var manualGoal = 2500.0
     var manualServoPos = 1.0
 //
-    //turning off CONTROLLER RESET NEEDS TO BE ADDED
+    val reset : runnable = runnable {
+        flywheelController.reset()
+    }
+    .named("flywheelController.reset()_RUNNABLE")
+    .requires(this)
+
     val off = (SetPower(motor, 0.0))
 //
     // val on = SetPower(spinMotor, // sracky s PIDem)
