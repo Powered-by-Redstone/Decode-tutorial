@@ -45,11 +45,10 @@ object Launcher : Subsystem {
     .requires(this)
 
     val off = (SetPower(motor, 0.0))
-//
-    // val on = SetPower(spinMotor, // sracky s PIDem)
-        // .then(spinRun)
-        // .named("launcher_spinOn")
-    //
+    .named("flywheel_off")
+    .requires(this)
+
+
     override fun periodic() {
         if(run) {
             if(manual){
