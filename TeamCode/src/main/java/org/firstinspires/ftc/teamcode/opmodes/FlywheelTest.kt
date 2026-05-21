@@ -20,8 +20,7 @@ class FlywheelTest : NextFTCOpMode() {
     }
 
     override fun onStartButtonPressed() {
-        //replace off in square to on
-        button { gamepad1.square } whenBecomesTrue(Launcher.off)
-        button { gamepad1.triangle } whenBecomesTrue(Launcher.flywheelController.reset())
+        button { gamepad1.square } whenBecomesTrue(Launcher.on)
+        button { gamepad1.triangle } whenBecomesTrue(Launcher.reset.then(Launcher.off))
     }
 }
