@@ -23,5 +23,4 @@ object Intake : Subsystem {
         .requires(this)
 
 
-
 }
